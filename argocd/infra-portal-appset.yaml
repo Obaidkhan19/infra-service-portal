@@ -1,0 +1,41 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: infra-portal-environments
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - environment: dev
+          - environment: staging
+          - environment: production
+
+  template:
+    metadata:
+      name: 'infra-portal-{{environment}}'
+      namespace: argocd
+
+    spec:
+      project: infra-portal-project
+
+      source:
+        repoURL: https://github.com/Obaidkhan19/infra-service-portal.git
+        targetRevision: main
+        path: helm/infra-portal
+        helm:
+          valueFiles:
+            - values/{{environment}}.yaml
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'infra-portal-{{environment}}'
+
+      syncPolicy:
+        automated:
+          enabled: true
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=false
