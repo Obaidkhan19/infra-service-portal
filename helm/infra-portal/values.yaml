@@ -1,0 +1,17 @@
+database:
+  image: postgres:17
+  name: servicesdb
+  username: portal
+  password: localdev
+  storage: 1Gi
+
+api:
+  image: service-api:1.0
+  replicas: 1
+  port: 8080
+
+frontend:
+  image: service-frontend:1.0
+  replicas: 1
+  port: 8080
+  nodePort: 30081
