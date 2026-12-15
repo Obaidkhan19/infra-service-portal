@@ -1,2 +1,4 @@
 api:
   replicas: 1
+frontend:
+  nodePort: 30082
