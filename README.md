@@ -443,7 +443,7 @@ Argo CD applies the desired configuration to Kubernetes.
 
 # 9. Manual Synchronization
 
-We first learned how to deploy changes manually.
+
 
 Example:
 
@@ -1719,28 +1719,3 @@ curl http://localhost:8085/api/services/health
 ```
 
 ---
-
-# 32. Final Learning Summary
-
-The most important lesson from this project is understanding the responsibility of each tool.
-
-| Tool | Simple explanation |
-|---|---|
-| Git | Stores our code and desired configuration |
-| GitHub | Hosts our repository |
-| GitHub Actions | Builds and publishes application images |
-| Docker | Packages our application |
-| GHCR | Stores our images |
-| Helm | Packages and configures Kubernetes resources |
-| Kubernetes | Runs our application |
-| Namespace | Separates resources logically |
-| Argo CD | Watches Git and deploys the desired state |
-| ApplicationSet | Creates multiple Argo CD Applications |
-| AppProject | Controls and groups Argo CD Applications |
-| RBAC | Controls who can do what |
-
-**The complete GitOps idea:**
-
-We change code, push it to GitHub, GitHub Actions builds an image, the image is stored in GHCR, the Helm configuration is updated in Git, Argo CD detects the change, and Kubernetes runs the new version.
-
-That is the CI/CD and GitOps workflow we built and tested in this project.
