@@ -1,0 +1,65 @@
+
+name: Build and Push Images
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/ServiceApi/**'
+      - 'src/ServiceFrontend/**'
+      - '.github/workflows/build-push.yaml'
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push API
+        uses: docker/build-push-action@v6
+        with:
+          context: ./src/ServiceApi
+          push: true
+          tags: |
+            ghcr.io/obaidkhan19/infra-portal-api:${{ github.sha }}
+            ghcr.io/obaidkhan19/infra-portal-api:latest
+
+      - name: Build and push Frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./src/ServiceFrontend
+          push: true
+          tags: |
+            ghcr.io/obaidkhan19/infra-portal-frontend:${{ github.sha }}
+            ghcr.io/obaidkhan19/infra-portal-frontend:latest
+
+      - name: Update Helm image tags
+        run: |
+          sed -i "s|image: ghcr.io/obaidkhan19/infra-portal-api:.*|image: ghcr.io/obaidkhan19/infra-portal-api:${GITHUB_SHA}|" helm/infra-portal/values.yaml
+
+          sed -i "s|image: ghcr.io/obaidkhan19/infra-portal-frontend:.*|image: ghcr.io/obaidkhan19/infra-portal-frontend:${GITHUB_SHA}|" helm/infra-portal/values.yaml
+
+      - name: Commit and push updated image tags
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add helm/infra-portal/values.yaml
+          git commit -m "Update application image tags [skip ci]"
+          git push

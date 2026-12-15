@@ -6,12 +6,12 @@ database:
   storage: 1Gi
 
 api:
-  image: service-api:1.0
+  image: ghcr.io/obaidkhan19/infra-portal-api:latest
   replicas: 3
   port: 8080
 
 frontend:
-  image: service-frontend:1.0
+  image: ghcr.io/obaidkhan19/infra-portal-frontend:latest
   replicas: 1
   port: 8080
   nodePort: 30081
