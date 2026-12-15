@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: infra-portal-project
+  namespace: argocd
+spec:
+  description: Infrastructure Service Portal project
+
+  sourceRepos:
+    - https://github.com/Obaidkhan19/infra-service-portal.git
+
+  destinations:
+  - server: https://kubernetes.default.svc
+    namespace: default
+  - server: https://kubernetes.default.svc
+    namespace: infra-portal-dev
+  - server: https://kubernetes.default.svc
+    namespace: infra-portal-staging
+  - server: https://kubernetes.default.svc
+    namespace: infra-portal-production
