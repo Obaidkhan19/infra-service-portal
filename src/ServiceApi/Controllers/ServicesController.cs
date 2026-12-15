@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ServiceApi.Data;
@@ -9,6 +10,15 @@ namespace ServiceApi.Controllers;
 [Route("api/[controller]")]
 public class ServicesController(AppDbContext db) : ControllerBase
 {
+    [HttpGet("health")]
+    public IActionResult Health() =>
+        Ok(new
+        {
+            status = "healthy",
+            service = "Infrastructure Service Portal API",
+            timestamp = DateTime.UtcNow
+        });
+
     [HttpGet]
     public async Task<IActionResult> GetAll() =>
         Ok(await db.Services.OrderBy(s => s.Id).ToListAsync());
