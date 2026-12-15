@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: infra-portal-staging
+  namespace: argocd
+spec:
+  project: infra-portal-project
+
+  source:
+    repoURL: https://github.com/Obaidkhan19/infra-service-portal.git
+    targetRevision: main
+    path: helm/infra-portal
+    helm:
+      valueFiles:
+        - values/staging.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: infra-portal-staging
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
